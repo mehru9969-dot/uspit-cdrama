@@ -1,0 +1,8 @@
+uploads/
+voices/
+users.json
+payments.json
+messages.json
+__pycache__/
+*.pyc
+.venv/

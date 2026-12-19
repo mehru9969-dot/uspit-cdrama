@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USPIT Movies — Login</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#070a0f; color:#e8ecf1; font-family:'Segoe UI',system-ui,sans-serif; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; overflow-x:hidden; }
+  .bg-grid { position:fixed; inset:0; z-index:0; background:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600') center/cover no-repeat; filter:blur(6px) brightness(.22); transform:scale(1.08); }
+  .bg-dark { position:fixed; inset:0; z-index:1; background:radial-gradient(circle at 50% 30%, rgba(245,195,77,.08), rgba(7,10,15,.92) 70%); }
+  .top-logo { position:fixed; top:22px; left:34px; z-index:10; font-weight:800; font-size:19px; color:#f5c34d; }
+  .top-logo span { color:#fff; }
+  .auth-card { position:relative; z-index:10; width:100%; max-width:430px; background:rgba(14,20,29,.94); border:1px solid #263246; border-radius:16px; padding:30px 28px 26px; box-shadow:0 30px 80px rgba(0,0,0,.85); backdrop-filter:blur(10px); }
+  .auth-card h2 { text-align:center; font-size:24px; font-weight:800; color:#fff; margin-bottom:6px; }
+  .auth-card p.sub { text-align:center; font-size:12.5px; color:#8b99ad; margin-bottom:22px; }
+  .field { position:relative; margin-bottom:13px; }
+  .field .icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); font-size:14px; color:#f5c34d; opacity:.85; }
+  .field input, .field select { width:100%; background:#111824; border:1px solid #223044; color:#fff; padding:12px 14px 12px 38px; border-radius:9px; font-size:13px; outline:none; }
+  .field input::placeholder { color:#6f7e93; }
+  .field input:focus, .field select:focus { border-color:#f5c34d; box-shadow:0 0 0 3px rgba(245,195,77,.12); }
+  .field .eye { position:absolute; right:12px; top:50%; transform:translateY(-50%); cursor:pointer; color:#7d8b9e; font-size:14px; }
+  .terms { display:flex; align-items:flex-start; gap:8px; font-size:11.5px; color:#8b99ad; margin:10px 0 16px; }
+  .terms input { accent-color:#f5c34d; margin-top:2px; }
+  .terms b { color:#f5c34d; }
+  .main-btn { width:100%; background:linear-gradient(90deg,#f5c34d,#e6ae2c); color:#0a0e15; border:none; padding:13px; border-radius:9px; font-weight:800; font-size:14px; cursor:pointer; }
+  .divider { text-align:center; font-size:11.5px; color:#6f7e93; margin:16px 0 12px; position:relative; }
+  .divider::before, .divider::after { content:''; position:absolute; top:50%; width:32%; height:1px; background:#223044; }
+  .divider::before { left:0; } .divider::after { right:0; }
+  .social-row { display:flex; gap:10px; }
+  .social-btn { flex:1; background:#131c29; border:1px solid #223044; color:#cbd5e3; padding:9px; border-radius:8px; font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .switch-line { text-align:center; font-size:12.5px; color:#8b99ad; margin-top:18px; }
+  .switch-line a { color:#f5c34d; font-weight:700; cursor:pointer; }
+  .msg { font-size:12.5px; text-align:center; margin-top:10px; min-height:17px; font-weight:600; }
+  .hint { font-size:11px; color:#5a6779; text-align:center; margin-top:12px; line-height:1.7; }
+  .hint b { color:#9aa7b8; }
+  .alert-overlay { position:fixed; inset:0; background:rgba(0,0,0,.82); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; z-index:999; padding:20px; }
+  .alert-overlay.show { display:flex; }
+  .alert-box { background:#0e141d; border:2px solid #ff7b7b; border-radius:16px; padding:32px 26px; max-width:460px; width:100%; text-align:center; box-shadow:0 30px 90px rgba(0,0,0,.9), 0 0 40px rgba(255,123,123,.2); animation:popIn .25s ease; }
+  @keyframes popIn { from { transform:scale(.85); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .alert-icon { font-size:48px; margin-bottom:12px; }
+  .alert-title { font-size:20px; font-weight:900; color:#ff7b7b; margin-bottom:10px; }
+  .alert-text { font-size:13.5px; color:#c2ccd9; line-height:1.7; margin-bottom:18px; }
+  .alert-email { display:inline-block; background:#111824; border:1px solid #2e4260; color:#f5c34d; padding:10px 18px; border-radius:10px; font-weight:800; font-size:15px; margin-bottom:20px; word-break:break-all; }
+  .alert-close { background:linear-gradient(90deg,#f5c34d,#e6ae2c); color:#0a0e15; border:none; padding:12px 30px; border-radius:9px; font-weight:800; font-size:14px; cursor:pointer; width:100%; margin-bottom:10px; }
+  .alert-contact { background:#1a2638; color:#f5c34d; border:1px solid #2e4260; padding:12px 30px; border-radius:9px; font-weight:800; font-size:14px; cursor:pointer; width:100%; }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-dark"></div>
+<div class="top-logo">🎬 USPIT <span>CDrama</span></div>
+
+<div class="auth-card" id="loginView">
+  <h2>Welcome Back</h2>
+  <p class="sub">Sign in to continue watching USPIT Chinese Drama</p>
+  <div class="field"><span class="icon">✉️</span><input id="liEmail" type="text" placeholder="Email Address"></div>
+  <div class="field"><span class="icon">🔒</span><input id="liPass" type="password" placeholder="Password"><span class="eye" onclick="togglePass('liPass')">👁</span></div>
+  <button class="main-btn" onclick="doLogin()">Sign In</button>
+  <div class="msg" id="liMsg"></div>
+  <div class="switch-line">Don't have an account? <a onclick="showSignup()">Create Account</a></div>
+  
+</div>
+
+<div class="auth-card" id="signupView" style="display:none;">
+  <h2>Create Your Account</h2>
+  <p class="sub">Join USPIT Chinese Drama to stream unlimited dramas</p>
+  <div class="field"><span class="icon">👤</span><input id="suName" type="text" placeholder="Full Name"></div>
+  <div class="field"><span class="icon">✉️</span><input id="suEmail" type="text" placeholder="Email Address"></div>
+  <div class="field"><span class="icon">📞</span><input id="suPhone" type="text" placeholder="Phone Number"></div>
+  <div class="field"><span class="icon">🔒</span><input id="suPass" type="password" placeholder="Password"><span class="eye" onclick="togglePass('suPass')">👁</span></div>
+  <div class="field"><span class="icon">🔒</span><input id="suPass2" type="password" placeholder="Confirm Password"><span class="eye" onclick="togglePass('suPass2')">👁</span></div>
+  <div class="field"><span class="icon">👑</span><select id="suPlan"><option value="Basic">Select Plan (Basic)</option><option value="Standard">Select Plan (Standard)</option><option value="Premium">Select Plan (Premium)</option></select></div>
+  <div class="terms"><input type="checkbox" id="suTerms"><label for="suTerms">I agree to the <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b></label></div>
+  <button class="main-btn" onclick="doSignup()">Create Account</button>
+  <div class="msg" id="suMsg"></div>
+  <div class="divider">Or continue with</div>
+  <div class="social-row">
+    <button class="social-btn" onclick="alert('Google login Phase 2 mein aayega')">🌐 Google</button>
+    <button class="social-btn" onclick="alert('Apple login Phase 2 mein aayega')">🍎 Apple</button>
+  </div>
+  <div class="switch-line">Already have an account? <a onclick="showLogin()">Sign In</a></div>
+</div>
+
+<div class="alert-overlay" id="alertOverlay">
+  <div class="alert-box">
+    <div class="alert-icon" id="alertIcon">⚠️</div>
+    <div class="alert-title" id="alertTitle">Your ID has been expired</div>
+    <div class="alert-text" id="alertText">Your account is suspended or expired. Please contact Admin for re-approval.</div>
+    <div class="alert-email" id="alertEmail">zainadineraza655@gmail.com</div>
+    <button class="alert-close" onclick="closeAlert()">OK, Understood</button>
+    <button class="alert-contact" onclick="goContactAdmin()">💬 Contact Admin</button>
+  </div>
+</div>
+
+<script>
+const SUPPORT_EMAIL = 'zainadineraza655@gmail.com';
+function togglePass(id) { const i=document.getElementById(id); i.type = i.type==='password'?'text':'password'; }
+function showSignup() { document.getElementById('loginView').style.display='none'; document.getElementById('signupView').style.display='block'; }
+function showLogin() { document.getElementById('signupView').style.display='none'; document.getElementById('loginView').style.display='block'; }
+if (localStorage.getItem('uspit_logged_in') === 'yes') window.location.href = '/dashboard';
+
+function showCenterAlert(title, text, icon) {
+  document.getElementById('alertIcon').textContent = icon || '⚠️';
+  document.getElementById('alertTitle').textContent = title;
+  document.getElementById('alertText').textContent = text;
+  document.getElementById('alertEmail').textContent = SUPPORT_EMAIL;
+  document.getElementById('alertOverlay').classList.add('show');
+}
+function closeAlert() { document.getElementById('alertOverlay').classList.remove('show'); }
+function goContactAdmin() { window.location.href = '/contact'; }
+
+async function doSignup() {
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim();
+  const phone = document.getElementById('suPhone').value.trim();
+  const pass = document.getElementById('suPass').value.trim();
+  const pass2 = document.getElementById('suPass2').value.trim();
+  const plan = document.getElementById('suPlan').value;
+  const terms = document.getElementById('suTerms').checked;
+  const msg = document.getElementById('suMsg');
+  if (!name || !email || !pass) { msg.style.color='#ff7b7b'; msg.textContent='Name, Email and Password are required.'; return; }
+  if (pass.length < 6) { msg.style.color='#ff7b7b'; msg.textContent='Password must be at least 6 characters.'; return; }
+  if (pass !== pass2) { msg.style.color='#ff7b7b'; msg.textContent='Passwords do not match.'; return; }
+  if (!terms) { msg.style.color='#ff7b7b'; msg.textContent='Please accept Terms & Conditions.'; return; }
+  const fd = new FormData();
+  fd.append('name', name); fd.append('email', email); fd.append('phone', phone); fd.append('password', pass); fd.append('plan', plan);
+  try {
+    const r = await fetch('/api/signup', { method:'POST', body: fd });
+    let d = {}; try { d = await r.json(); } catch(_) {}
+    if (r.ok) {
+      msg.style.color='#8fe3a8'; msg.textContent='✅ Account created! Please sign in: ' + d.email;
+      setTimeout(() => { document.getElementById('liEmail').value = email; document.getElementById('liPass').value = pass; showLogin(); msg.textContent=''; }, 1200);
+    } else {
+      msg.style.color='#ff7b7b'; msg.textContent='❌ ' + (d.detail || 'Signup failed');
+      if ((d.detail||'').toLowerCase().includes('expired') || (d.detail||'').toLowerCase().includes('suspended')) showCenterAlert('Your ID has been expired', 'This ID is suspended. Please contact Admin for re-approval.', '🚫');
+    }
+  } catch(e) { msg.style.color='#ff7b7b'; msg.textContent='❌ ' + e.message; }
+}
+
+async function doLogin() {
+  const email = document.getElementById('liEmail').value.trim();
+  const pass = document.getElementById('liPass').value.trim();
+  const msg = document.getElementById('liMsg');
+  if (!email || !pass) { msg.style.color='#ff7b7b'; msg.textContent='Please enter Email and Password.'; return; }
+  const fd = new FormData(); fd.append('email', email); fd.append('password', pass);
+  try {
+    const r = await fetch('/api/login', { method:'POST', body: fd });
+    let d = {}; try { d = await r.json(); } catch(_) {}
+    if (r.ok) {
+      localStorage.setItem('uspit_logged_in', 'yes');
+      localStorage.setItem('uspit_user', d.email);
+      localStorage.setItem('uspit_name', d.name);
+      localStorage.setItem('uspit_role', d.role);
+      msg.style.color='#8fe3a8'; msg.textContent='✅ Login successful...';
+      setTimeout(() => { window.location.href = '/dashboard'; }, 500);
+    } else {
+      const detail = d.detail || ('HTTP ' + r.status);
+      const isExpired = (r.status === 403) || detail.toLowerCase().includes('expired') || detail.toLowerCase().includes('suspended');
+      if (isExpired) {
+        msg.style.color='#ff7b7b'; msg.textContent='❌ Your ID has been expired or suspended.';
+        showCenterAlert('Your ID has been expired', 'Your ID has been expired or suspended. Please contact Admin. After contact, Admin can re-approve your account.', '🚫');
+      } else {
+        msg.style.color='#ff7b7b'; msg.textContent='❌ ' + detail;
+      }
+    }
+  } catch(e) { msg.style.color='#ff7b7b'; msg.textContent='❌ ' + e.message; }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('alertOverlay').classList.contains('show')) { closeAlert(); return; }
+    if (document.getElementById('loginView').style.display !== 'none') doLogin(); else doSignup();
+  }
+});
+</script>
+</body>
+</html>
+
+

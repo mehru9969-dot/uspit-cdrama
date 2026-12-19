@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USPIT Chinese Drama — Hindi Dubbed</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#070a0f; color:#e8ecf1; font-family:'Segoe UI',system-ui,sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  nav { display:flex; align-items:center; gap:14px; padding:14px 36px; background:#0a0e15; border-bottom:1px solid #1a2230; position:sticky; top:0; z-index:50; }
+  .logo { font-weight:800; font-size:18px; color:#f5c34d; cursor:pointer; } .logo span { color:#fff; }
+  .nav-links { display:flex; gap:16px; font-size:14px; color:#9aa7b8; } .nav-links a:hover { color:#f5c34d; cursor:pointer; }
+  .search-wrap { margin-left:auto; position:relative; }
+  .search-wrap input { background:#111722; border:1px solid #1e2a3a; color:#fff; padding:8px 14px 8px 34px; border-radius:20px; width:190px; outline:none; font-size:13px; }
+  .search-wrap::before { content:"🔍"; position:absolute; left:10px; top:8px; font-size:12px; opacity:.6; }
+  .upload-btn { background:#f5c34d; color:#0a0e15; border:none; padding:9px 13px; border-radius:20px; font-weight:700; font-size:12px; cursor:pointer; }
+  .plan-btn, .people-btn, .pay-btn, .msg-btn { background:#1a2638; color:#f5c34d; border:1px solid #2e4260; padding:8px 12px; border-radius:20px; font-weight:700; font-size:12px; cursor:pointer; display:none; }
+  .user-tag { font-size:12px; color:#7d8b9e; background:#111722; border:1px solid #1e2a3a; padding:6px 11px; border-radius:20px; }
+  .logout-btn { background:transparent; border:1px solid #2a3648; color:#9aa7b8; padding:8px 11px; border-radius:20px; font-size:12px; cursor:pointer; }
+  #homeView .hero { position:relative; height:430px; margin:24px 40px; border-radius:14px; overflow:hidden; background:#0d1219; border:1px solid #1a2230; }
+  .hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; transition:all .6s; }
+  .hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg,#070a0f 15%,rgba(7,10,15,.55) 55%,rgba(7,10,15,.15)); z-index:1; }
+  .hero-content { position:relative; z-index:2; padding:52px 48px; max-width:560px; }
+  .hero-kicker { font-size:13px; letter-spacing:3px; color:#c9d3e0; margin-bottom:6px; }
+  .hero-title { font-size:46px; font-weight:900; color:#f5c34d; line-height:1.05; }
+  .hero-sub { font-size:16px; letter-spacing:4px; color:#b9c4d3; margin:6px 0 14px; }
+  .hero-meta { font-size:13px; color:#9aa7b8; margin-bottom:12px; }
+  .hero-desc { font-size:13.5px; color:#c2ccd9; line-height:1.6; margin-bottom:22px; }
+  .hero-btns { display:flex; gap:12px; }
+  .btn-gold { background:#f5c34d; color:#0a0e15; border:none; padding:11px 22px; border-radius:6px; font-weight:700; cursor:pointer; font-size:13.5px; }
+  .btn-ghost { background:rgba(255,255,255,.06); color:#e8ecf1; border:1px solid #2a3648; padding:11px 20px; border-radius:6px; cursor:pointer; font-size:13.5px; }
+  .dots { position:absolute; bottom:14px; left:50%; transform:translateX(-50%); display:flex; gap:8px; z-index:5; }
+  .dots span { width:8px; height:8px; border-radius:50%; background:#3a475a; cursor:pointer; } .dots span.on { background:#f5c34d; width:22px; border-radius:5px; }
+  section { padding:8px 40px 28px; } .sec-title { font-size:17px; font-weight:700; margin-bottom:14px; color:#fff; }
+  .row { display:flex; gap:14px; overflow-x:auto; padding-bottom:8px; }
+  .card { flex:0 0 190px; background:#0e141d; border:1px solid #1a2230; border-radius:10px; overflow:hidden; cursor:pointer; transition:all .18s; }
+  .card:hover { transform:translateY(-4px); border-color:#f5c34d; }
+  .card-thumb { height:105px; background:#131b26 center/cover; position:relative; } .card-thumb video { width:100%; height:100%; object-fit:cover; }
+  .badge { position:absolute; top:8px; right:8px; background:rgba(7,10,15,.8); color:#f5c34d; font-size:11px; font-weight:700; padding:3px 7px; border-radius:4px; border:1px solid #2a3648; }
+  .voice-badge { position:absolute; top:8px; left:8px; font-size:10px; font-weight:700; padding:3px 7px; border-radius:4px; }
+  .voice-badge.ok { background:rgba(20,60,35,.85); color:#8fe3a8; border:1px solid #2e6b45; } .voice-badge.no { background:rgba(70,20,20,.85); color:#ff7b7b; border:1px solid #5a2a2a; }
+  .card-body { padding:9px 10px 11px; } .card-title { font-size:13px; font-weight:700; color:#e8ecf1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .card-genre { font-size:11px; color:#7d8b9e; margin-top:3px; }
+  .card-actions { display:flex; gap:6px; margin-top:8px; }
+  .mini-btn { flex:1; background:#141d2a; border:1px solid #1e2a3a; color:#9aa7b8; font-size:10.5px; padding:5px 4px; border-radius:5px; cursor:pointer; }
+  .mini-btn.in-list { color:#8fe3a8; border-color:#2e6b45; } .mini-btn.del { color:#ff7b7b; border-color:#5a2a2a; }
+  #playerView { display:none; padding:20px 40px 40px; } .player-topbar { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+  .back-btn { background:#111722; border:1px solid #1e2a3a; color:#e8ecf1; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; }
+  .player-title-top { font-size:14px; color:#9aa7b8; }
+  .video-wrap { position:relative; background:#000; border-radius:12px; overflow:hidden; border:1px solid #1a2230; } .video-wrap video { width:100%; max-height:62vh; background:#000; display:block; }
+  .center-voice-btn { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:rgba(245,195,77,.95); color:#0a0e15; border:none; padding:14px 28px; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; z-index:10; display:none; }
+  .custom-bar { position:absolute; left:0; right:0; bottom:0; padding:10px 16px 12px; background:linear-gradient(180deg,transparent,rgba(0,0,0,.88)); z-index:5; }
+  .progress-wrap { height:6px; background:#2a3648; border-radius:3px; cursor:pointer; position:relative; margin-bottom:10px; } .progress-fill { height:100%; width:0%; background:#f5c34d; border-radius:3px; position:relative; }
+  .controls-row { display:flex; align-items:center; gap:12px; font-size:13px; } .ctrl-btn { background:none; border:none; color:#e8ecf1; font-size:16px; cursor:pointer; padding:3px 5px; }
+  .time-text { font-size:12.5px; color:#c2ccd9; } .vol-wrap { display:flex; align-items:center; gap:6px; } .vol-wrap input { width:80px; accent-color:#f5c34d; }
+  .controls-right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .player-info { margin-top:18px; display:flex; gap:24px; justify-content:space-between; flex-wrap:wrap; }
+  .pi-title { font-size:24px; font-weight:900; color:#fff; } .pi-meta { font-size:13px; color:#9aa7b8; margin:8px 0 10px; } .pi-meta b { color:#f5c34d; }
+  .pi-actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .pill-btn { background:#111722; border:1px solid #1e2a3a; color:#e8ecf1; padding:9px 14px; border-radius:8px; font-size:12.5px; cursor:pointer; font-weight:600; }
+  .pill-btn.active { border-color:#2e6b45; color:#8fe3a8; } .pill-btn.danger { border-color:#5a2a2a; color:#ff7b7b; }
+  .more-like { margin-top:26px; border-top:1px solid #141c27; padding-top:18px; }
+  footer { text-align:center; padding:26px 20px; font-size:12.5px; color:#7d8b9e; border-top:1px solid #141c27; } footer a { color:#f5c34d; font-weight:600; }
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; z-index:100; padding:20px; } .modal-overlay.open { display:flex; }
+  .modal { background:#0e141d; border:1px solid #1e2a3a; border-radius:14px; width:100%; max-width:460px; padding:26px; max-height:90vh; overflow-y:auto; }
+  .modal h3 { font-size:17px; color:#f5c34d; margin-bottom:16px; display:flex; justify-content:space-between; }
+  .modal label { display:block; font-size:12px; color:#9aa7b8; margin:10px 0 4px; }
+  .modal input[type=text], .modal select { width:100%; background:#111722; border:1px solid #1e2a3a; color:#fff; padding:9px 11px; border-radius:7px; font-size:13px; }
+  .modal input[type=file] { width:100%; color:#9aa7b8; font-size:12.5px; }
+  .modal-actions { display:flex; gap:10px; margin-top:18px; } .modal-actions button { flex:1; padding:10px; border-radius:7px; font-weight:700; cursor:pointer; border:none; }
+  .cancel-btn { background:#1a2230; color:#c2ccd9; } .status { font-size:12.5px; margin-top:10px; color:#8fe3a8; }
+  #peopleView, #paymentsView, #messagesView { display:none; padding:24px 40px; }
+  .people-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:16px; margin-top:18px; }
+  .person-card { background:#0e141d; border:1px solid #1a2230; border-radius:12px; padding:16px; cursor:pointer; }
+  .person-card:hover { border-color:#f5c34d; }
+  .person-avatar { width:40px; height:40px; border-radius:50%; background:#1e2c40; display:flex; align-items:center; justify-content:center; font-weight:800; color:#f5c34d; margin-bottom:10px; }
+  .person-name { font-weight:700; font-size:14px; color:#fff; } .person-detail { font-size:12px; color:#8b99ad; margin-top:4px; word-break:break-all; }
+  .person-pass { font-size:12px; color:#f5c34d; margin-top:2px; font-weight:600; } .person-videos { font-size:12px; color:#8fe3a8; margin-top:8px; font-weight:600; }
+  .plan-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px; }
+  .plan-card { background:#111824; border:1px solid #223044; border-radius:12px; padding:18px 14px; text-align:center; cursor:pointer; }
+  .plan-card.selected { border-color:#f5c34d; background:#172235; box-shadow:0 0 20px rgba(245,195,77,.15); }
+  .plan-card h4 { color:#f5c34d; font-size:15px; margin-bottom:6px; } .plan-card .price { font-size:22px; font-weight:900; color:#fff; margin:6px 0; } .plan-card .per { font-size:11.5px; color:#8b99ad; }
+  .pay-row { display:grid; grid-template-columns:2fr 1fr 1fr; gap:10px; }
+  .payments-list { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .payment-row { background:#0e141d; border:1px solid #1a2230; border-radius:10px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .payment-left { font-size:13px; } .payment-amount { color:#f5c34d; font-weight:800; font-size:15px; }
+  .badge-approved { background:rgba(20,60,35,.85); color:#8fe3a8; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700; }
+  .badge-blocked { background:rgba(70,20,20,.85); color:#ff7b7b; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700; }
+  .person-btn-row { display:flex; gap:8px; margin-top:10px; }
+  .person-btn-row button { flex:1; padding:6px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; border:none; }
+  .approve-btn { background:#1e4d35; color:#8fe3a8; } .delete-id-btn { background:#4d1e1e; color:#ff7b7b; }
+  .msg-card { background:#0e141d; border:1px solid #1a2230; border-radius:12px; padding:16px; margin-bottom:12px; }
+  .msg-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .msg-from { font-weight:700; color:#fff; font-size:14px; }
+  .msg-email { font-size:12px; color:#8b99ad; }
+  .msg-body { font-size:13px; color:#c2ccd9; line-height:1.6; margin:8px 0; }
+  .msg-reply { background:#111824; border-left:3px solid #f5c34d; padding:10px 12px; border-radius:6px; font-size:12.5px; color:#e8ecf1; margin-top:8px; }
+  .msg-reply-input { width:100%; background:#111824; border:1px solid #223044; color:#fff; padding:9px 11px; border-radius:7px; font-size:12.5px; margin-top:8px; }
+  .msg-reply-btn { background:#1e4d35; color:#8fe3a8; border:none; padding:8px 14px; border-radius:7px; font-weight:700; font-size:12px; cursor:pointer; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="goHome()">🎬 USPIT <span>CDrama</span></div>
+  <div class="nav-links">
+    <a onclick="goHome()">Home</a><a onclick="goHome('row1')">Dramas</a><a onclick="goHome('row3')">Series</a><a onclick="goHome('row1')">Trending</a><a onclick="showMyList()">My List</a>
+  </div>
+  <div class="search-wrap"><input id="search" type="text" placeholder="Search Chinese dramas..." oninput="globalSearch(this.value)"></div>
+  <button class="people-btn" id="peopleBtn" onclick="showPeople()">👥 People</button>
+  <button class="pay-btn" id="payBtn" onclick="showPayments()">💳 Payments</button>
+  <button class="msg-btn" id="msgBtn" onclick="showMessages()">💬 Messages</button>
+  <button class="plan-btn" id="planBtn" onclick="openPlanModal()">💳 Subscribe</button>
+  <span class="user-tag" id="userTag">👤</span>
+  <button class="upload-btn" onclick="openModal()">⬆ Upload</button>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</nav>
+
+<div id="homeView">
+  <div class="hero" id="heroBox">
+    <div class="hero-bg" id="heroBg"></div><div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-kicker" id="heroKicker">CHINESE DRAMA • HINDI DUBBED</div>
+      <div class="hero-title" id="heroTitle">ETERNAL LOVE:</div>
+      <div class="hero-sub" id="heroSub">THE CHINESE SAGA</div>
+      <div class="hero-meta" id="heroMeta">★ 8.9 | 2026 | 2h 24m | Xianxia • Historical • Romance</div>
+      <div class="hero-desc" id="heroDesc">Upload your Chinese Drama (Hindi Dubbed) and feature it right here in the banner.</div>
+      <div class="hero-btns"><button class="btn-gold" onclick="playFirstMovie()">▶ Watch Now</button><button class="btn-ghost" onclick="showMyList()">+ My List</button></div>
+    </div>
+    <div class="dots" id="heroDots"></div>
+  </div>
+  <div id="mainRows">
+    <section><div class="sec-title">Trending Chinese Dramas</div><div class="row" id="row1"></div></section>
+    <section><div class="sec-title">Top Picks for You</div><div class="row" id="row2"></div></section>
+    <section><div class="sec-title">Latest Hindi Dubbed Releases</div><div class="row" id="row3"></div></section>
+    <section><div class="sec-title">Wuxia &amp; Action</div><div class="row" id="row4"></div></section>
+    <section><div class="sec-title">Romance &amp; Drama</div><div class="row" id="row5"></div></section>
+    <section><div class="sec-title">Classic CDramas</div><div class="row" id="row6"></div></section>
+  </div>
+  <section id="searchResultsSection" style="display:none;">
+    <div class="sec-title" id="searchResultsTitle">Search Results</div>
+    <div class="row" id="searchResultsRow"></div>
+  </section>
+  <section id="myListSection" style="display:none;"><div class="sec-title">❤️ My List</div><div class="row" id="myListRow"></div></section>
+</div>
+
+<div id="peopleView">
+  <div class="player-topbar"><button class="back-btn" onclick="goHome()">← Back to Home</button><span class="player-title-top" id="peopleTopTitle">People who uploaded Chinese dramas</span></div>
+  <h2 style="font-size:20px; font-weight:800;" id="peopleHeading">👥 Uploaders &amp; Users</h2>
+  <div class="people-grid" id="peopleGrid"></div>
+  <div id="blockedSection" style="display:none; margin-top:30px; border-top:1px solid #141c27; padding-top:18px;">
+    <h2 style="font-size:18px; font-weight:800; color:#ff7b7b;">🚫 Blocked / Expired IDs</h2>
+    <div class="people-grid" id="blockedGrid" style="margin-top:12px;"></div>
+  </div>
+  <div id="personVideosSection" style="display:none; margin-top:30px; border-top:1px solid #141c27; padding-top:18px;">
+    <div class="sec-title" id="personVideosTitle">Dramas</div><div class="row" id="personVideosRow"></div>
+  </div>
+</div>
+
+<div id="paymentsView">
+  <div class="player-topbar"><button class="back-btn" onclick="goHome()">← Back to Home</button><span class="player-title-top" id="paymentsTopTitle">All subscription payments</span></div>
+  <h2 style="font-size:20px; font-weight:800;">💳 Received Payments</h2>
+  <div class="payments-list" id="paymentsList"></div>
+</div>
+
+<div id="messagesView">
+  <div class="player-topbar"><button class="back-btn" onclick="goHome()">← Back to Home</button><span class="player-title-top" id="messagesTopTitle">Messages from users</span></div>
+  <h2 style="font-size:20px; font-weight:800;">💬 User Messages</h2>
+  <div id="messagesList" style="margin-top:18px;"></div>
+</div>
+
+<div id="playerView">
+  <div class="player-topbar"><button class="back-btn" onclick="goHome()">← Back to Home</button><span class="player-title-top" id="playerTopName"></span></div>
+  <div class="video-wrap">
+    <video id="mainVideo" playsinline></video><audio id="voiceAudio" preload="auto"></audio>
+    <button class="center-voice-btn" id="voiceOnBtn" onclick="enableVoice()">▶ Play Video with Sound</button>
+    <div class="custom-bar">
+      <div class="progress-wrap" onclick="seekVideo(event)"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="controls-row">
+        <button class="ctrl-btn" onclick="togglePlay()" id="playBtn">▶</button>
+        <button class="ctrl-btn" onclick="skip(-10)">⏪ 10</button><button class="ctrl-btn" onclick="skip(10)">10 ⏩</button>
+        <span class="time-text" id="timeText">00:00 / 00:00</span>
+        <div class="vol-wrap"><button class="ctrl-btn" onclick="toggleMute()" id="muteBtn">🔊</button><input type="range" min="0" max="1" step="0.05" value="1" id="volSlider" oninput="setVolume(this.value)"></div>
+        <div class="controls-right"><button class="pill-btn" onclick="alert('Chapters demo')">📑 Chapters</button><button class="ctrl-btn" onclick="toggleFullscreen()">⛶</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="player-info">
+    <div><div class="pi-title" id="piTitle">Drama Title</div><div class="pi-meta" id="piMeta">★ 8.9 | 2026 | Chinese • Hindi Dubbed</div><div class="pi-desc" id="piDesc">Drama description</div></div>
+    <div class="pi-actions" id="piActions"></div>
+  </div>
+  <div class="more-like"><div class="sec-title">More Like This</div><div class="row" id="moreLikeRow"></div></div>
+</div>
+
+<footer>USPIT Chinese Drama • Hindi Dubbed Only • Phase 1 <br> Made with ❤️ — Contact: <a href="mailto:zainadineraza655@gmail.com">zainadineraza655@gmail.com</a></footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3>⬆ Chinese Drama Upload (Hindi Dubbed) <button onclick="closeModal()">✕</button></h3>
+    <label>Video File</label><input type="file" id="videoFile" accept="video/*">
+    <label>Drama Title (must include 'Chinese' or 'Hindi Dubbed')</label><input type="text" id="titleInput" placeholder="e.g. Eternal Love Chinese Hindi Dubbed">
+    <label>Drama Type</label><input type="text" id="genreInput" placeholder="e.g. Wuxia • Romance • Hindi Dubbed">
+    <label>Rating</label><select id="ratingInput"><option value="9.2">★ 9.2</option><option value="8.8" selected>★ 8.8</option><option value="8.5">★ 8.5</option><option value="8.0">★ 8.0</option></select>
+    <div class="modal-actions"><button class="cancel-btn" onclick="closeModal()">Cancel</button><button class="btn-gold" onclick="uploadMovie()">Upload</button></div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="planModal">
+  <div class="modal">
+    <h3>💳 Subscribe &amp; Pay <button onclick="closePlanModal()">✕</button></h3>
+    <div class="plan-grid">
+      <div class="plan-card selected" id="planMonthly" onclick="selectPlan('Monthly')"><h4>Monthly</h4><div class="price">Rs. 4,500</div><div class="per">per month</div></div>
+      <div class="plan-card" id="planYearly" onclick="selectPlan('Yearly')"><h4>Yearly</h4><div class="price">Rs. 50,000</div><div class="per">per year</div></div>
+    </div>
+    <label>Card Number (16 digits)</label><input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19">
+    <label>Card Holder Name</label><input type="text" id="cardName" placeholder="Name on card">
+    <div class="pay-row">
+      <div><label>Expiry (MM/YY)</label><input type="text" id="cardExpiry" placeholder="12/28" maxlength="5"></div>
+      <div><label>CVV</label><input type="text" id="cardCvv" placeholder="123" maxlength="4"></div>
+    </div>
+    <div class="modal-actions"><button class="cancel-btn" onclick="closePlanModal()">Cancel</button><button class="btn-gold" onclick="confirmPlan()">Pay Now</button></div>
+    <div class="status" id="planStatus"></div>
+  </div>
+</div>
+
+<script>
+if (localStorage.getItem('uspit_logged_in') !== 'yes') window.location.href = '/';
+const currentUser = localStorage.getItem('uspit_user') || '';
+const currentName = localStorage.getItem('uspit_name') || currentUser;
+const isAdmin = (localStorage.getItem('uspit_role') === 'admin') || currentUser === 'admin@ass.com';
+let allMovies = [], currentMovie = null, allUsers = [], allPayments = [], allMessages = [];
+let myList = JSON.parse(localStorage.getItem('uspit_mylist') || '[]');
+let chosenPlan = 'Monthly';
+let currentView = 'home';
+
+const heroSlides = [
+  { kicker:"CHINESE DRAMA • HINDI DUBBED", title:"ETERNAL LOVE:", sub:"THE CHINESE SAGA", meta:"★ 8.9 | 2026 | 2h 24m | Xianxia • Historical • Romance", desc:"Upload your Chinese Drama (Hindi Dubbed) and feature it right here in the banner.", bg:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1600" },
+  { kicker:"WUXIA ACTION • HINDI DUBBED", title:"THE LEGEND OF WUXIA:", sub:"CHINESE SWORD MASTER", meta:"★ 9.2 | 2026 | 2h 40m | Wuxia • Adventure • Classic", desc:"The classic tale of martial arts and honor in Chinese drama.", bg:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600" },
+  { kicker:"ROMANTIC CHINESE DRAMA", title:"ASIAN LOVE STORY:", sub:"DIL SE DIL TAK", meta:"★ 8.8 | 2025 | 2h 15m | Romance • Drama • Comedy", desc:"A beautiful story of love and relationships in Chinese drama.", bg:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600" },
+  { kicker:"MYSTERY & SUSPENSE", title:"THE HIDDEN TRUTH:", sub:"CHINESE MYSTERY", meta:"★ 8.5 | 2026 | 2h 10m | Thriller • Mystery • Drama", desc:"One night, one secret, and a Chinese drama that keeps you hooked.", bg:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600" },
+  { kicker:"EPIC CHINESE FANTASY", title:"KINGDOM OF HEAVEN:", sub:"THE CHINESE EPIC", meta:"★ 9.0 | 2026 | 2h 30m | Fantasy • Action • Epic", desc:"A grand Chinese fantasy battle for the throne and destiny.", bg:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600" }
+];
+let currentSlide = 0, slideTimer = null;
+function renderHero(i) { const s = heroSlides[i]; const bg = document.getElementById('heroBg'); bg.style.opacity = 0; setTimeout(()=>{ bg.style.backgroundImage=`url('${s.bg}')`; bg.style.opacity=1; },150); document.getElementById('heroKicker').textContent=s.kicker; document.getElementById('heroTitle').textContent=s.title; document.getElementById('heroSub').textContent=s.sub; document.getElementById('heroMeta').textContent=s.meta; document.getElementById('heroDesc').textContent=s.desc; document.querySelectorAll('#heroDots span').forEach((d,idx)=>d.classList.toggle('on',idx===i)); }
+function buildDots() { const dots=document.getElementById('heroDots'); dots.innerHTML=''; heroSlides.forEach((_,i)=>{ const sp=document.createElement('span'); sp.onclick=()=>{currentSlide=i;renderHero(i);resetTimer();}; dots.appendChild(sp); }); }
+function nextSlide() { currentSlide=(currentSlide+1)%heroSlides.length; renderHero(currentSlide); }
+function resetTimer() { clearInterval(slideTimer); slideTimer=setInterval(nextSlide,4000); }
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+function saveMyList() { localStorage.setItem('uspit_mylist', JSON.stringify(myList)); }
+function isInMyList(id) { return myList.includes(id); }
+function toggleMyList(id, ev) { if(ev) ev.stopPropagation(); myList=isInMyList(id)?myList.filter(x=>x!==id):[...myList,id]; saveMyList(); render(); if(currentMovie && document.getElementById('playerView').style.display==='block') renderPlayerActions(); }
+
+async function checkIfUserDeleted() {
+  if (isAdmin) return;
+  try {
+    const r = await fetch('/api/check-user/' + encodeURIComponent(currentUser), { cache:'no-store' });
+    const d = await r.json();
+    if (d.deleted) {
+      alert('Your ID has been expired or suspended. Please contact Admin. After contact, Admin can re-approve your account.');
+      logout();
+    }
+  } catch(e) {}
+}
+setInterval(checkIfUserDeleted, 8000);
+
+function goHome(scrollId) {
+  currentView='home';
+  document.getElementById('playerView').style.display='none'; document.getElementById('peopleView').style.display='none'; document.getElementById('paymentsView').style.display='none'; document.getElementById('messagesView').style.display='none'; document.getElementById('homeView').style.display='block';
+  const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); v.pause(); v.removeAttribute('src'); v.load(); va.pause(); va.removeAttribute('src'); va.load();
+  document.getElementById('searchResultsSection').style.display='none';
+  document.getElementById('heroBox').style.display='block';
+  document.getElementById('mainRows').style.display='block';
+  if(scrollId){ document.getElementById('myListSection').style.display='none'; const el=document.getElementById(scrollId); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }
+  const q = document.getElementById('search').value.trim();
+  if (q) globalSearch(q);
+}
+function showMyList() { currentView='mylist'; document.getElementById('playerView').style.display='none'; document.getElementById('peopleView').style.display='none'; document.getElementById('paymentsView').style.display='none'; document.getElementById('messagesView').style.display='none'; document.getElementById('homeView').style.display='block'; document.getElementById('heroBox').style.display='none'; document.getElementById('mainRows').style.display='none'; document.getElementById('searchResultsSection').style.display='none'; document.getElementById('myListSection').style.display='block'; renderMyList(); }
+
+async function loadUsersFromServer() { try { const r=await fetch('/api/admin/users',{cache:'no-store'}); const d=await r.json(); allUsers=d.users||[]; } catch(e){ allUsers=[]; } }
+async function loadPaymentsFromServer() { try { const r=await fetch('/api/admin/payments',{cache:'no-store'}); const d=await r.json(); allPayments=d.payments||[]; } catch(e){ allPayments=[]; } }
+async function loadMessagesFromServer() { try { const r=await fetch('/api/messages',{cache:'no-store'}); const d=await r.json(); allMessages=d.messages||[]; } catch(e){ allMessages=[]; } }
+
+async function showPeople() {
+  currentView='people';
+  document.getElementById('homeView').style.display='none'; document.getElementById('playerView').style.display='none'; document.getElementById('paymentsView').style.display='none'; document.getElementById('messagesView').style.display='none'; document.getElementById('peopleView').style.display='block';
+  document.getElementById('personVideosSection').style.display='none';
+  await loadUsersFromServer(); renderPeople();
+  const q = document.getElementById('search').value.trim(); if (q) filterPeopleBySearch(q);
+}
+function renderPeople() {
+  const grid=document.getElementById('peopleGrid'); grid.innerHTML='';
+  const blockedGrid=document.getElementById('blockedGrid'); blockedGrid.innerHTML='';
+  const blockedSection=document.getElementById('blockedSection'); blockedSection.style.display='none';
+  const map={};
+  map['admin@ass.com']={name:'Admin',email:'admin@ass.com',password:'123456',phone:'-',plan:'Admin'};
+  map['user@movie.com']={name:'Normal User',email:'user@movie.com',password:'123456',phone:'-',plan:'Free'};
+  allUsers.forEach(u=>map[u.email.toLowerCase()]=u);
+  const active=[], blocked=[];
+  Object.values(map).forEach(u => { if (u.deleted) blocked.push(u); else active.push(u); });
+  active.forEach(u=>{
+    const count=allMovies.filter(m=>(m.uploader||'').toLowerCase()===(u.email||'').toLowerCase()).length;
+    const card=document.createElement('div'); card.className='person-card';
+    card.innerHTML=`<div class="person-avatar">${(u.name||'U').charAt(0).toUpperCase()}</div><div class="person-name">${u.name||'User'}</div><div class="person-detail">📧 ${u.email}</div><div class="person-pass">🔑 Password: ${u.password||'—'}</div><div class="person-detail">📞 ${u.phone||'—'} • 👑 ${u.plan||'Free'}</div><div class="person-videos">📹 ${count} dramas uploaded</div><div class="person-btn-row"><button class="delete-id-btn" onclick="deleteUserId('${u.email}', event)">🗑 Delete ID</button></div>`;
+    card.dataset.search = ((u.name||'')+' '+(u.email||'')+' '+(u.phone||'')+' '+(u.plan||'')).toLowerCase();
+    card.onclick=()=>showPersonVideos(u); grid.appendChild(card);
+  });
+  if (blocked.length) {
+    blockedSection.style.display='block';
+    blocked.forEach(u=>{
+      const card=document.createElement('div'); card.className='person-card';
+      card.innerHTML=`<div class="person-avatar" style="color:#ff7b7b;">${(u.name||'U').charAt(0).toUpperCase()}</div><div class="person-name">${u.name||'User'}</div><div class="person-detail">📧 ${u.email}</div><div class="person-detail">📞 ${u.phone||'—'} • 👑 ${u.plan||'Free'}</div><div class="person-videos" style="color:#ff7b7b;">🚫 ID Blocked / Expired</div><div class="person-btn-row"><button class="approve-btn" onclick="reapproveUserId('${u.email}', event)">✅ Re-Approve</button></div>`;
+      blockedGrid.appendChild(card);
+    });
+  }
+}
+async function deleteUserId(email, ev) {
+  if (ev) ev.stopPropagation();
+  if (!confirm('Delete ID ' + email + '? The user will be auto-logged out and must contact Admin to re-approve.')) return;
+  const fd=new FormData(); fd.append('email', email);
+  const r=await fetch('/api/admin/delete-user',{method:'POST',body:fd});
+  if (r.ok) { await loadUsersFromServer(); renderPeople(); }
+  else alert('Failed to delete ID');
+}
+async function reapproveUserId(email, ev) {
+  if (ev) ev.stopPropagation();
+  const fd=new FormData(); fd.append('email', email);
+  const r=await fetch('/api/admin/reapprove-user',{method:'POST',body:fd});
+  if (r.ok) { await loadUsersFromServer(); renderPeople(); }
+  else alert('Failed to re-approve');
+}
+function filterPeopleBySearch(q) {
+  q = q.toLowerCase(); const cards = document.querySelectorAll('#peopleGrid .person-card, #blockedGrid .person-card'); let visible = 0;
+  cards.forEach(c => { const match = c.dataset.search.includes(q); c.style.display = match ? 'block' : 'none'; if (match) visible++; });
+  document.getElementById('peopleTopTitle').textContent = q ? `Search: "${q}" — ${visible} users found` : 'People who uploaded Chinese dramas';
+}
+function showPersonVideos(u) {
+  document.getElementById('personVideosSection').style.display='block';
+  document.getElementById('personVideosTitle').textContent=(u.name||u.email)+' — Uploaded Dramas';
+  const row=document.getElementById('personVideosRow'); row.innerHTML='';
+  const list=allMovies.filter(m=>(m.uploader||'').toLowerCase()===(u.email||'').toLowerCase());
+  if(!list.length){ row.innerHTML='<div style="color:#7d8b9e;font-size:13px;">No dramas uploaded yet.</div>'; return; }
+  list.forEach(m=>row.innerHTML+=cardHTML(m));
+}
+
+async function showPayments() {
+  currentView='payments';
+  document.getElementById('homeView').style.display='none'; document.getElementById('playerView').style.display='none'; document.getElementById('peopleView').style.display='none'; document.getElementById('messagesView').style.display='none'; document.getElementById('paymentsView').style.display='block';
+  await loadPaymentsFromServer(); renderPayments();
+  const q = document.getElementById('search').value.trim(); if (q) filterPaymentsBySearch(q);
+}
+function renderPayments() {
+  const list = document.getElementById('paymentsList'); list.innerHTML='';
+  if (!allPayments.length) { list.innerHTML='<div style="color:#7d8b9e;">No payments received yet.</div>'; return; }
+  allPayments.forEach(p=>{
+    const row=document.createElement('div'); row.className='payment-row';
+    row.innerHTML=`<div class="payment-left"><b>${p.name||p.email}</b> (${p.email})<br><span style="color:#8b99ad;font-size:12px;">${p.plan} Plan • Card: ${p.card_brand} •••• ${p.card_last4} • ${new Date(p.date).toLocaleString()}</span></div><div style="display:flex;align-items:center;gap:14px;"><span class="payment-amount">Rs. ${p.amount}</span><span class="badge-approved">${p.status}</span></div>`;
+    row.dataset.search = ((p.name||'')+' '+(p.email||'')+' '+(p.plan||'')+' '+(p.card_last4||'')+' '+(p.amount||'')).toLowerCase();
+    list.appendChild(row);
+  });
+}
+function filterPaymentsBySearch(q) {
+  q = q.toLowerCase(); const rows = document.querySelectorAll('#paymentsList .payment-row'); let visible = 0;
+  rows.forEach(r => { const match = r.dataset.search.includes(q); r.style.display = match ? 'flex' : 'none'; if (match) visible++; });
+  document.getElementById('paymentsTopTitle').textContent = q ? `Search: "${q}" — ${visible} payments found` : 'All subscription payments';
+}
+
+async function showMessages() {
+  currentView='messages';
+  document.getElementById('homeView').style.display='none'; document.getElementById('playerView').style.display='none'; document.getElementById('peopleView').style.display='none'; document.getElementById('paymentsView').style.display='none'; document.getElementById('messagesView').style.display='block';
+  await loadMessagesFromServer(); renderMessages();
+}
+function renderMessages() {
+  const list = document.getElementById('messagesList'); list.innerHTML='';
+  if (!allMessages.length) { list.innerHTML='<div style="color:#7d8b9e;">No messages from users yet.</div>'; return; }
+  allMessages.forEach(m=>{
+    const card=document.createElement('div'); card.className='msg-card';
+    card.innerHTML=`
+      <div class="msg-head">
+        <div><div class="msg-from">${m.name||'User'}</div><div class="msg-email">${m.email} • ${new Date(m.date).toLocaleString()}</div></div>
+        <span class="${m.status==='answered'?'badge-approved':'badge-blocked'}">${m.status.toUpperCase()}</span>
+      </div>
+      <div class="msg-body">${m.message}</div>
+      ${m.reply ? `<div class="msg-reply"><b>Admin Reply:</b> ${m.reply}</div>` : ''}
+      ${m.status !== 'answered' ? `
+        <input class="msg-reply-input" id="reply_${m.id}" placeholder="Write your reply...">
+        <button class="msg-reply-btn" onclick="sendReply('${m.id}')">Send Reply</button>
+      ` : ''}
+    `;
+    list.appendChild(card);
+  });
+}
+async function sendReply(id) {
+  const inp = document.getElementById('reply_'+id);
+  if (!inp || !inp.value.trim()) { alert('Write a reply first'); return; }
+  const fd = new FormData(); fd.append('id', id); fd.append('reply', inp.value.trim());
+  const r = await fetch('/api/messages/reply', { method:'POST', body: fd });
+  if (r.ok) { await loadMessagesFromServer(); renderMessages(); }
+  else alert('Reply failed');
+}
+
+function renderMyList() { const row=document.getElementById('myListRow'); row.innerHTML=''; const list=allMovies.filter(m=>myList.includes(m.id)); if(!list.length){ row.innerHTML='<div style="color:#7d8b9e;font-size:13px;padding:10px;">Your list is empty.</div>'; return; } list.forEach(m=>row.innerHTML+=cardHTML(m)); }
+async function loadMovies() { try { const r=await fetch('/api/movies',{cache:'no-store'}); allMovies=await r.json(); render(); const q=document.getElementById('search').value.trim(); if(q) globalSearch(q); } catch(e){ console.error(e); } }
+
+function cardHTML(m) {
+  const inList=isInMyList(m.id);
+  const delBtn=isAdmin?`<button class="mini-btn del" onclick="deleteMovie('${m.id}', event)">🗑 Delete</button>`:'';
+  const voiceBadge=m.voice_ok?`<div class="voice-badge ok">🔊 Audio</div>`:`<div class="voice-badge no">🔇</div>`;
+  return `<div class="card" onclick="openPlayer('${m.id}')"><div class="card-thumb"><video src="${m.url}#t=0.5" muted preload="metadata"></video>${voiceBadge}<div class="badge">★ ${m.rating}</div></div><div class="card-body"><div class="card-title">${m.title}</div><div class="card-genre">${m.genre}</div><div class="card-actions"><button class="mini-btn ${inList?'in-list':''}" onclick="toggleMyList('${m.id}', event)">${inList?'✓ In My List':'+ My List'}</button>${delBtn}</div></div></div>`;
+}
+function render() {
+  const list = allMovies;
+  ['row1','row2','row3','row4','row5','row6'].forEach(id=>document.getElementById(id).innerHTML='');
+  if(!list.length){ document.getElementById('row1').innerHTML='<div style="color:#7d8b9e;font-size:13px;padding:10px;">No Chinese dramas available.</div>'; return; }
+  list.forEach((m,i)=>{ const html=cardHTML(m); document.getElementById('row1').innerHTML+=html; if(i<6) document.getElementById('row2').innerHTML+=html; if(i%2===0) document.getElementById('row3').innerHTML+=html; if((m.genre||'').toLowerCase().includes('wuxia')||(m.genre||'').toLowerCase().includes('action')) document.getElementById('row4').innerHTML+=html; if((m.genre||'').toLowerCase().includes('romance')||(m.genre||'').toLowerCase().includes('drama')) document.getElementById('row5').innerHTML+=html; if(i<4) document.getElementById('row6').innerHTML+=html; });
+}
+
+function globalSearch(q) {
+  q = q.trim().toLowerCase();
+  if (!q) {
+    document.getElementById('searchResultsSection').style.display='none';
+    if (currentView === 'home' || currentView === 'mylist') {
+      document.getElementById('heroBox').style.display='block';
+      document.getElementById('mainRows').style.display=(currentView==='mylist')?'none':'block';
+      document.getElementById('myListSection').style.display=(currentView==='mylist')?'block':'none';
+    } else if (currentView === 'people') filterPeopleBySearch('');
+    else if (currentView === 'payments') filterPaymentsBySearch('');
+    return;
+  }
+  if (currentView === 'people') { filterPeopleBySearch(q); return; }
+  if (currentView === 'payments') { filterPaymentsBySearch(q); return; }
+  currentView = 'home';
+  document.getElementById('playerView').style.display='none'; document.getElementById('peopleView').style.display='none'; document.getElementById('paymentsView').style.display='none'; document.getElementById('messagesView').style.display='none'; document.getElementById('homeView').style.display='block';
+  document.getElementById('heroBox').style.display='none'; document.getElementById('mainRows').style.display='none'; document.getElementById('myListSection').style.display='none';
+  const results = allMovies.filter(m => (m.title||'').toLowerCase().includes(q) || (m.genre||'').toLowerCase().includes(q) || (m.uploader||'').toLowerCase().includes(q) || (m.original||'').toLowerCase().includes(q));
+  const sec = document.getElementById('searchResultsSection'); sec.style.display = 'block';
+  document.getElementById('searchResultsTitle').textContent = `Search Results for "${q}" (${results.length} found)`;
+  const row = document.getElementById('searchResultsRow'); row.innerHTML = '';
+  if (!results.length) { row.innerHTML = '<div style="color:#7d8b9e;font-size:13px;padding:10px;">No matching Chinese dramas found.</div>'; return; }
+  results.forEach(m => row.innerHTML += cardHTML(m));
+}
+function playFirstMovie() { if(allMovies.length) openPlayer(allMovies[0].id); else alert('No dramas available.'); }
+function fmtTime(sec) { sec=Math.floor(sec||0); const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60; const pad=n=>String(n).padStart(2,'0'); return h>0?`${h}:${pad(m)}:${pad(s)}`:`${pad(m)}:${pad(s)}`; }
+
+function openPlayer(id) {
+  const m=allMovies.find(x=>x.id===id); if(!m) return;
+  currentMovie=m; document.getElementById('homeView').style.display='none'; document.getElementById('peopleView').style.display='none'; document.getElementById('paymentsView').style.display='none'; document.getElementById('messagesView').style.display='none'; document.getElementById('playerView').style.display='block'; window.scrollTo({top:0});
+  document.getElementById('playerTopName').textContent=m.title; document.getElementById('piTitle').textContent=m.title;
+  document.getElementById('piMeta').innerHTML=`<b>★ ${m.rating}</b> | 2026 | ${m.size_mb||0} MB | ${m.genre} • Chinese • Hindi Dubbed`;
+  document.getElementById('piDesc').textContent='Uploader: '+(m.uploader||'Unknown');
+  const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio');
+  v.src=m.url; v.muted=false; v.volume=1; v.load();
+  if(m.voice_url){ va.src=m.voice_url; va.volume=1; } else va.removeAttribute('src');
+  v.onplay=()=>{ if(m.voice_url){ va.currentTime=v.currentTime; va.play().catch(()=>{}); } };
+  v.onpause=()=>{ if(m.voice_url) va.pause(); };
+  v.onseeked=()=>{ if(m.voice_url) va.currentTime=v.currentTime; };
+  document.getElementById('voiceOnBtn').style.display='block';
+  if(m.voice_url) v.dataset.voiceUrl=m.voice_url;
+  renderPlayerActions(); renderMoreLike(m);
+}
+function enableVoice() { const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); v.muted=false; v.volume=1; va.volume=1; v.play().then(()=>{ if(v.dataset.voiceUrl){va.currentTime=v.currentTime; va.play().catch(()=>{});} document.getElementById('voiceOnBtn').style.display='none'; }).catch(()=>{}); }
+function togglePlay() { const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); if(v.paused){ v.play(); if(v.dataset.voiceUrl) va.play().catch(()=>{}); document.getElementById('playBtn').textContent='⏸'; } else { v.pause(); va.pause(); document.getElementById('playBtn').textContent='▶'; } }
+function skip(sec) { const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); v.currentTime=Math.max(0,v.currentTime+sec); if(v.dataset.voiceUrl) va.currentTime=v.currentTime; }
+function toggleMute() { const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); v.muted=!v.muted; va.muted=v.muted; document.getElementById('muteBtn').textContent=v.muted?'🔇':'🔊'; }
+function setVolume(val) { const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); v.volume=Number(val); va.volume=Number(val); v.muted=va.muted=(Number(val)===0); document.getElementById('muteBtn').textContent=v.muted?'🔇':'🔊'; }
+function seekVideo(e) { const v=document.getElementById('mainVideo'), va=document.getElementById('voiceAudio'); const rect=e.currentTarget.getBoundingClientRect(); const pct=(e.clientX-rect.left)/rect.width; v.currentTime=pct*v.duration; if(v.dataset.voiceUrl) va.currentTime=v.currentTime; }
+function toggleFullscreen() { const v=document.getElementById('mainVideo'); if(v.requestFullscreen) v.requestFullscreen(); }
+const vEl=document.getElementById('mainVideo'); vEl.addEventListener('timeupdate',()=>{ const pct=vEl.duration?(vEl.currentTime/vEl.duration)*100:0; document.getElementById('progressFill').style.width=pct+'%'; document.getElementById('timeText').textContent=`${fmtTime(vEl.currentTime)} / ${fmtTime(vEl.duration)}`; });
+
+function renderPlayerActions() { if(!currentMovie) return; const inList=isInMyList(currentMovie.id); document.getElementById('piActions').innerHTML=`<button class="pill-btn" onclick="alert('Liked')">👍 Like</button><button class="pill-btn" onclick="alert('Shared')">🔗 Share</button><button class="pill-btn ${inList?'active':''}" onclick="toggleMyList('${currentMovie.id}', event)">${inList?'✓ In My List':'+ My List'}</button>${isAdmin?`<button class="pill-btn danger" onclick="deleteMovie('${currentMovie.id}', event, true)">🗑 Delete</button>`:''}`; }
+function renderMoreLike(m) { const row=document.getElementById('moreLikeRow'); row.innerHTML=''; allMovies.filter(x=>x.id!==m.id).forEach(x=>row.innerHTML+=cardHTML(x)); }
+
+function openPlanModal() { document.getElementById('planModal').classList.add('open'); chosenPlan='Monthly'; document.getElementById('planMonthly').classList.add('selected'); document.getElementById('planYearly').classList.remove('selected'); document.getElementById('planStatus').textContent=''; }
+function closePlanModal() { document.getElementById('planModal').classList.remove('open'); }
+function selectPlan(p) { chosenPlan=p; document.getElementById('planMonthly').classList.toggle('selected',p==='Monthly'); document.getElementById('planYearly').classList.toggle('selected',p==='Yearly'); }
+
+async function confirmPlan() {
+  const cardNumber=document.getElementById('cardNumber').value.trim();
+  const cardName=document.getElementById('cardName').value.trim();
+  const expiry=document.getElementById('cardExpiry').value.trim();
+  const cvv=document.getElementById('cardCvv').value.trim();
+  const msg=document.getElementById('planStatus');
+  if(!cardNumber || !cardName || !expiry || !cvv) { msg.style.color='#ff7b7b'; msg.textContent='Please fill all card details'; return; }
+  msg.style.color='#8fe3a8'; msg.textContent='Verifying card & processing payment...';
+  const fd=new FormData();
+  fd.append('email', currentUser); fd.append('plan', chosenPlan); fd.append('card_number', cardNumber); fd.append('card_name', cardName); fd.append('expiry', expiry); fd.append('cvv', cvv);
+  try {
+    const r=await fetch('/api/subscribe',{method:'POST',body:fd});
+    const d=await r.json();
+    if(r.ok){ msg.textContent=`✅ Payment approved! ${d.plan} plan active (Card •••• ${d.card_last4})`; setTimeout(()=>{ closePlanModal(); }, 1600); }
+    else { msg.style.color='#ff7b7b'; msg.textContent='❌ ' + d.detail; }
+  } catch(e) { msg.style.color='#ff7b7b'; msg.textContent='❌ ' + e.message; }
+}
+
+async function uploadMovie() {
+  const file=document.getElementById('videoFile').files[0];
+  const title=document.getElementById('titleInput').value;
+  const genre=document.getElementById('genreInput').value||'Chinese Drama';
+  const rating=document.getElementById('ratingInput').value;
+  const status=document.getElementById('status');
+  if(!file){ alert('Please select a video first'); return; }
+  status.style.color='#8fe3a8'; status.textContent='Uploading Chinese Drama...';
+  const fd=new FormData(); fd.append('file',file); fd.append('title',title); fd.append('genre',genre); fd.append('rating',rating); fd.append('uploader',currentUser);
+  try {
+    const r=await fetch('/upload',{method:'POST',body:fd}); const d=await r.json();
+    if(r.ok){ status.textContent=d.voice_ok?`✅ Uploaded Chinese Drama! Audio (${d.voice_kb} KB)`:`⚠️ Audio not extracted`; await loadMovies(); setTimeout(()=>{ closeModal(); status.textContent=''; },1500); }
+    else { status.style.color='#ff7b7b'; status.textContent='❌ ' + d.detail; }
+  } catch(e) { status.style.color='#ff7b7b'; status.textContent='❌ ' + e.message; }
+}
+
+async function deleteMovie(id, ev, fromPlayer=false) {
+  if(ev) ev.stopPropagation(); if(!confirm('Are you sure you want to delete?')) return;
+  const r=await fetch('/api/movies/'+id,{method:'DELETE'});
+  if(r.ok){ myList=myList.filter(x=>x!==id); saveMyList(); if(fromPlayer) goHome(); await loadMovies(); }
+}
+
+function logout() { localStorage.removeItem('uspit_logged_in'); localStorage.removeItem('uspit_user'); localStorage.removeItem('uspit_name'); localStorage.removeItem('uspit_role'); window.location.href='/'; }
+
+if (isAdmin) { document.getElementById('peopleBtn').style.display='inline-block'; document.getElementById('payBtn').style.display='inline-block'; document.getElementById('msgBtn').style.display='inline-block'; }
+else { document.getElementById('planBtn').style.display='inline-block'; checkIfUserDeleted(); }
+document.getElementById('userTag').textContent = isAdmin ? '👑 Admin' : '👤 ' + currentName;
+buildDots(); renderHero(0); resetTimer(); loadMovies();
+</script>
+</body>
+</html>
